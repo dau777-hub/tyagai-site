@@ -38,10 +38,11 @@ header .w{display:flex;justify-content:space-between;align-items:center;padding-
 .hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;min-height:min(84vh,800px);padding:26px 0 30px}
 h1{font-size:clamp(40px,7.2vw,82px);line-height:1.03;letter-spacing:-.025em;margin:0 0 20px;font-weight:800}h1 em{font-style:normal;color:var(--acc);background:linear-gradient(100deg,var(--acc) 10%,var(--accg));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .lead{font-size:clamp(18px,2vw,22px);color:var(--fg2);margin:0 0 26px;max-width:29em}.cta{display:inline-block;padding:15px 26px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:700;box-shadow:0 16px 40px -16px var(--acc)}.soon{display:block;margin-top:12px;font-size:14px;color:var(--fg3)}
-.hv{position:relative;height:min(74vh,660px);min-height:500px}.glow{position:absolute;left:50%;top:50%;width:92%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 42%,transparent),transparent 72%);filter:blur(34px);opacity:.8;animation:glow 7s ease-in-out infinite alternate}.glow.g2{width:70%;left:68%;top:34%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc2) 70%,transparent),transparent 72%);animation-duration:9s;animation-direction:alternate-reverse}
+.hv{position:relative;height:min(74vh,660px);min-height:500px}.glow{position:absolute;left:50%;top:50%;width:92%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 42%,transparent),transparent 100%);opacity:.8}.glow.g2{width:70%;left:68%;top:34%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc2) 70%,transparent),transparent 100%)}
+@media(hover:hover) and (pointer:fine){.glow{animation:glow 7s ease-in-out infinite alternate}.glow.g2{animation-duration:9s;animation-direction:alternate-reverse}}
 @keyframes glow{0%{scale:.92;opacity:.55}100%{scale:1.08;opacity:.9}}
-.ph{position:absolute;top:50%;height:86%;aspect-ratio:560/1214;border-radius:9.5%/4.4%;overflow:hidden;box-shadow:0 46px 90px -34px var(--sh),0 0 0 1px var(--line2);will-change:transform}.ph img{display:block;width:100%;height:100%;object-fit:cover}
-.ph1{left:4%;transform:translateY(calc(-50% + var(--p1,0px))) rotate(-7deg) scale(.88);filter:brightness(.78)}.ph2{right:6%;transform:translateY(calc(-47% + var(--p2,0px))) rotate(4deg)}
+.ph{position:absolute;top:50%;height:86%;aspect-ratio:560/1214;border-radius:9.5%/4.4%;overflow:hidden;box-shadow:0 46px 90px -34px var(--sh),0 0 0 1px var(--line2)}.ph img{display:block;width:100%;height:100%;object-fit:cover}.ph1::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.2);pointer-events:none}
+.ph1{left:4%;transform:translateY(calc(-50% + var(--p1,0px))) rotate(-7deg) scale(.88)}.ph2{right:6%;transform:translateY(calc(-47% + var(--p2,0px))) rotate(4deg)}
 html.js .ph{opacity:0;translate:0 70px;transition:opacity 1s ease,translate 1.3s cubic-bezier(.16,1,.3,1)}html.js .ph2{transition-delay:.15s}html.js.on .ph{opacity:1;translate:0 0}
 html.js .hero .ht>*{opacity:0;translate:0 26px;transition:opacity .9s ease,translate 1s cubic-bezier(.16,1,.3,1)}html.js .hero .ht>:nth-child(2){transition-delay:.12s}html.js .hero .ht>:nth-child(3){transition-delay:.22s}html.js .hero .ht>:nth-child(4){transition-delay:.3s}html.js.on .hero .ht>*{opacity:1;translate:0 0}
 /* у каждого снимка два варианта, под тёмную и светлую тему: виден один */
@@ -68,13 +69,18 @@ html.js .rv{opacity:0;transform:translate3d(0,36px,0) scale(.985);transition:opa
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:8px;min-height:0;padding-top:22px}.hv{height:112vw;max-height:600px;min-height:0}.ph{height:88%}.ph1{left:5%}.ph2{right:5%}
  .pinw{display:block}.pinr{display:none}.pinl{display:grid;grid-auto-flow:column;grid-auto-columns:76%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:6px 22px 14px;scrollbar-width:none}.pinl::-webkit-scrollbar{display:none}.pst{min-height:0;opacity:1;justify-content:flex-start;scroll-snap-align:center}.pst .mi{display:block;margin-bottom:16px}.pst .n{width:32px;height:32px;font-size:16px;margin-bottom:10px}
  .ringw{grid-template-columns:1fr;grid-template-areas:"h" "d" "u";row-gap:22px}.ringw h2{margin-bottom:0}.two{grid-template-columns:1fr;gap:28px}.two .ph0{order:2}.tiers{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.lg ul{min-width:0;left:22px}}
+/* защита от копирования: текст не выделяется, картинки не перетаскиваются и не сохраняются долгим нажатием; печать страницы пустая. Адрес поддержки выделять можно */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}a[href^="mailto:"],input,textarea,select{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
+.cr{flex-basis:100%;font-size:12px;color:var(--fg3)}
+@media print{body>*{display:none!important}body::after{content:"tyagai.com";display:block;padding:48px;font:700 28px sans-serif;color:#000}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html.js .rv,html.js .ph,html.js .hero .ht>*{opacity:1;transform:none;translate:none;transition:none}.ph1{transform:translateY(-50%) rotate(-7deg) scale(.88)}.ph2{transform:translateY(-47%) rotate(4deg)}.glow{animation:none}.pst{opacity:1}.pi{transition:none}body,.rdemo{transition:none}}</style>
 </head>
 <body>
 <header><div class="w"><a class="logo" href="/">Tyag<b>AI</b></a><div class="nav"><button class="th" type="button" aria-label="Dark / light theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><details class="lg"><summary>English</summary><ul><li><a href="/support.html" data-l="en" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="/ru/support.html" data-l="ru" lang="ru" hreflang="ru">Русский</a></li></ul></details></div></div></header>
 <div class="w">
 <main class="doc"><h1>Support</h1><p>Questions, bugs and ideas: <a href="mailto:support@tyagai.com">support@tyagai.com</a>. We reply within two working days.</p><h2>Common questions</h2><ul><li><b>Where is my data stored?</b> Without an account, workouts are stored only on your phone. After you sign in, they are also stored on the TyagAI server so that they sync across your devices. Separately, the app collects anonymous usage statistics, which you can turn off under Backup and transfer.</li><li><b>How do I move my history to a new phone?</b> History → Backup and transfer → Save a copy, then Load a copy on the new phone.</li><li><b>How do I cancel a subscription?</b> In your Apple ID settings, under Subscriptions.</li></ul></main>
-<footer><span>© 2026 TyagAI</span><a href="/privacy.html">Privacy policy</a><a href="/support.html">Support</a></footer>
+<footer><span>© 2026 TyagAI</span><a href="/privacy.html">Privacy policy</a><a href="/support.html">Support</a><span class="cr">All rights reserved. Copying without permission is prohibited.</span></footer>
 </div>
 <script>(function(){var k='tyagai-lang',s=null;try{s=localStorage.getItem(k)}catch(e){}
 var H=document.documentElement,tb=document.querySelector('.th'),mc=document.querySelector('meta[name=theme-color]');function ap(){var l=H.getAttribute('data-theme')==='light';if(mc)mc.content=l?'#f3f2f4':'#000000'}ap();
@@ -87,7 +93,7 @@ var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches
 var io=IO&&!rm?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -7% 0px',threshold:.06}):null;
 document.querySelectorAll('.rv').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')});
 requestAnimationFrame(function(){requestAnimationFrame(function(){H.classList.add('on')})});
-var hv=document.querySelector('.hv'),tk=false;function sc(){tk=false;var y=window.pageYOffset||0;H.classList.toggle('sc',y>8);if(hv&&!rm&&y<1600){hv.style.setProperty('--p1',(-y*.05).toFixed(1)+'px');hv.style.setProperty('--p2',(-y*.14).toFixed(1)+'px')}}
+var hv=document.querySelector('.hv'),tk=false,fine=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches),scd=null;function sc(){tk=false;var y=window.pageYOffset||0,d=y>8;if(d!==scd){scd=d;H.classList.toggle('sc',d)}if(hv&&fine&&!rm&&y<1600){hv.style.setProperty('--p1',(-y*.05).toFixed(1)+'px');hv.style.setProperty('--p2',(-y*.14).toFixed(1)+'px')}}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(sc)}},{passive:true});sc();
 var ps=[].slice.call(document.querySelectorAll('.pst')),pi=[].slice.call(document.querySelectorAll('.pi'));function act(i){ps.forEach(function(e,q){e.classList.toggle('on',q===i)});pi.forEach(function(e,q){e.classList.toggle('on',q===i)})}
 if(ps.length){act(0);if(IO){var po=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)act(ps.indexOf(e.target))})},{rootMargin:'-46% 0px -46% 0px'});ps.forEach(function(e){po.observe(e)})}}
@@ -101,6 +107,10 @@ var rd=document.querySelector('.rdemo');if(rd){var NS='http://www.w3.org/2000/sv
  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);
  if(rm||!IO){for(var q=0;q<3;q++)F[q].style.strokeDashoffset=0;num.textContent=4}
  else new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!run){run=true;t0=null;last=-1;requestAnimationFrame(fr)}}else run=false})},{threshold:.25}).observe(rd)}
+/* защита от копирования */
+function free(t){return t&&t.closest&&t.closest('a[href^="mailto:"],input,textarea,select')}
+['contextmenu','dragstart','copy','cut','selectstart'].forEach(function(n){document.addEventListener(n,function(ev){if(!free(ev.target))ev.preventDefault()})});
+document.addEventListener('keydown',function(ev){var k=(ev.key||'').toLowerCase();if(free(ev.target))return;if((ev.ctrlKey||ev.metaKey)&&('sucapx'.indexOf(k)>=0&&k.length===1))ev.preventDefault()});
 })();</script>
 </body>
 </html>
