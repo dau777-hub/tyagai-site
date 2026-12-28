@@ -81,6 +81,9 @@ h2.gh{font-size:clamp(22px,3vw,30px);margin:44px 0 16px;scroll-margin-top:84px}.
 /* часы: четыре экрана в ряд, на телефоне — лента; корпус нарисован простой рамкой */
 .wrow{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin:0 0 38px}.wrow figure{margin:0;text-align:center}
 .wcase{display:block;padding:6%;border-radius:27%/22.5%;background:linear-gradient(145deg,#4a4a4f,#161618 62%);box-shadow:0 30px 60px -28px var(--sh),0 0 0 1px var(--line2)}
+/* светлая тема: корпус из натурального титана, между ним и экраном — чёрная кромка стекла */
+html[data-theme=light] .wcase{position:relative;isolation:isolate;background:linear-gradient(150deg,#e5e4e1 0%,#cbc9c5 30%,#b3b0ab 58%,#cfccc8 84%,#a9a6a1 100%);box-shadow:0 30px 60px -28px var(--sh),0 0 0 1px #a39e95,inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 2px rgba(70,64,54,.35)}
+html[data-theme=light] .wcase::before{content:"";position:absolute;inset:2.9% 3.2%;z-index:-1;border-radius:24.8%/20.6%;background:#000;box-shadow:0 0 0 1px rgba(60,55,48,.45)}
 .wcase img{display:block;width:100%;height:auto;border-radius:22.5%/18.5%}
 .wrow figcaption{margin-top:14px;color:var(--fg2);font-size:15px;line-height:1.35}
 .wtxt{align-items:start}.wtxt .card h3{color:var(--acc)}.wtxt .card ul{margin-top:6px}
