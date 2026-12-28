@@ -91,6 +91,8 @@ h2.gh{font-size:clamp(22px,3vw,30px);margin:44px 0 16px;scroll-margin-top:84px}.
 .wgw{display:grid;grid-template-columns:repeat(2,minmax(0,200px));gap:24px;margin-top:30px}.wgw figure{margin:0;text-align:center}
 .wgw figcaption{margin-top:12px;color:var(--fg2);font-size:15px;line-height:1.35}
 @media(max-width:900px){.wgw{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:380px;margin:26px auto 0}}
+.wface{display:flex;flex-direction:column;justify-content:center;gap:9%;aspect-ratio:410/502;border-radius:22.5%/18.5%;background:#000;color:#fff;container-type:inline-size;padding:0 8%;text-align:left}.wft{font-size:33cqw;font-weight:600;line-height:1;letter-spacing:-.03em;text-align:center;font-variant-numeric:tabular-nums}
+.wfc{display:block;border-radius:9cqw;background:#1b1b1e;padding:6cqw 7cqw}.wfc b{display:block;font-size:10.5cqw;line-height:1.15;font-weight:700;overflow-wrap:anywhere}.wfc small{display:block;font-size:8cqw;color:#ff8a1f;font-weight:700}.wfs{display:flex;align-items:center;gap:2.5cqw;margin-top:3.5cqw}.wfs i{width:9cqw;height:9cqw;border-radius:50%;border:.9cqw solid #77747b;box-sizing:border-box;font-style:normal;flex:none}.wfs .ok{border:0;background:#34c759;color:#000;font-size:6.5cqw;font-weight:900;display:grid;place-items:center}.wfs em{font-style:normal;font-size:9cqw;font-weight:600;margin-left:1cqw}.wfs .m{color:#a8a5ad;margin:0}
 
 /* палец: шапка почти сплошная вместо размытия, блоки проявляются короче и без своего слоя в запасе */
 @media(hover:none),(pointer:coarse){header{background:color-mix(in srgb,var(--bg) 95%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none}
