@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://qwisnvxyaibmtqexpkgq.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Кабинет TyagAI</title>
+
+
+<style>@font-face{font-family:'Golos Text';src:url(fonts/golos-text-cyrillic-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Golos Text';src:url(fonts/golos-text-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}@font-face{font-family:'Oswald';src:url(fonts/oswald-cyrillic-wght-normal.woff2) format('woff2');font-weight:200 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}@font-face{font-family:'Oswald';src:url(fonts/oswald-latin-wght-normal.woff2) format('woff2');font-weight:200 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+:root{color-scheme:light dark;--bg:light-dark(#efeff1,#0b0b0b);--band:light-dark(#e5e4e9,#131216);--card:light-dark(#fff,#1d1c21);--line:light-dark(#dcdae1,#2e2d34);--track:light-dark(#d2d0d6,#39393f);--ink:light-dark(#1c1a1f,#f5f2ee);--soft:light-dark(#5b5562,#b5aea5);--acc:light-dark(#8a1f45,#ff8a1f);--acct:light-dark(#8a1f45,#ffa24d);--on:light-dark(#fff,#1a0d00);--now:light-dark(#f4e3ea,#33210f);--h1:light-dark(#ead3dc,#3b2512);--h2:light-dark(#cf97ae,#7d4615);--h3:light-dark(#ac5177,#c56d18);--h4:light-dark(#8a1f45,#ff9a38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,52px);line-height:1.08;font-weight:700}
+h2{font-size:clamp(25px,3vw,36px);line-height:1.12;font-weight:700}
+h3{font-size:20px;line-height:1.25;font-weight:600}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+svg{display:block;width:100%}
+svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;font:500 14px "Golos Text",system-ui,sans-serif;fill:var(--soft)}
+.num{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.soft{color:var(--soft)}.acct{color:var(--acct)}
+.band{--side:max(5vw,16px);padding:clamp(28px,3.6vw,56px) var(--side);display:grid;gap:24px}
+.band>*{width:100%;max-width:1240px;margin-inline:auto}
+.band.alt{background:var(--band)}
+.top{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;padding:16px max(5vw,16px);max-width:calc(1240px + 10vw);margin-inline:auto}
+.logo{font-weight:700;font-size:26px;letter-spacing:-.01em;margin-inline-end:auto}.logo b{color:var(--acct)}
+.seg{display:flex;padding:4px;border-radius:18px;background:var(--card)}
+.seg button{min-height:44px;padding:0 18px;border-radius:14px;font-weight:600;color:var(--soft)}
+.seg [aria-pressed=true]{background:var(--acc);color:var(--on)}
+.card{background:var(--card);border-radius:22px;padding:20px}
+.figs{display:flex;flex-wrap:wrap;gap:20px 48px}.figs div{display:grid;gap:8px}.figs .num{font-size:clamp(38px,4.6vw,60px)}
+.two{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:stretch}
+.list{display:grid;align-content:start;gap:4px;max-height:520px;overflow-y:auto;scrollbar-width:thin}
+.list button,.li{display:grid;grid-template-columns:minmax(0,1fr) 76px 66px;gap:12px;align-items:center;min-height:56px;padding:6px 12px;border-radius:14px;text-align:start;font-weight:500;line-height:1.25}
+.list [aria-pressed=true]{background:var(--now)}.list .num{text-align:end;font-size:20px}
+.tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.35;max-width:260px;box-shadow:0 8px 24px #0006}
+.mus{display:grid;gap:14px}.mus>div{display:grid;grid-template-columns:110px minmax(0,1fr) 96px;gap:14px;align-items:center}
+.bar{position:relative;height:22px;background:var(--track);border-radius:6px}.bar i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:6px}.bar u{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--card)}
+.mus .num{font-size:24px;display:flex;justify-content:end;align-items:baseline;gap:8px}.mus small{font:500 15px "Golos Text",sans-serif;color:var(--soft)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.day{display:grid;gap:4px;align-content:start;padding:16px 12px 12px}.day h3{display:flex;justify-content:space-between;padding:0 8px 8px}.day.over{box-shadow:inset 0 0 0 2px var(--acc)}
+.ex{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 8px;align-items:center;min-height:56px;padding:6px 8px;border-radius:14px;line-height:1.25}
+.ex.on{background:var(--now)}.ex.drag{opacity:.35}
+.grip{width:28px;height:44px;cursor:grab;touch-action:none;color:var(--soft);display:grid;place-items:center}.grip svg{width:14px}
+.ex .nm{text-align:start;font-weight:500;min-height:44px}.ex .do{text-align:end;white-space:nowrap;font-size:19px}.ex .do small{display:block;font:500 14px/1.3 "Golos Text",sans-serif;color:var(--soft)}
+.step{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 6px}
+.step div{display:flex;align-items:center;gap:4px;background:var(--card);border-radius:14px;padding:0 4px}.step span{min-width:64px;text-align:center;font-weight:600;font-size:16px}
+.step button{width:44px;height:44px;font-size:22px;font-weight:600;border-radius:12px}.step .x{margin-inline-start:auto;width:auto;padding:0 14px;font-size:16px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}.row .grow{flex:1 1 260px}
+.key{min-height:56px;padding:0 26px;border-radius:28px;background:var(--acc);color:var(--on);font-weight:700;font-size:20px}.key.plain{background:var(--card);color:var(--ink)}.key:disabled{opacity:.4;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 18px;border-radius:22px;background:var(--card);font-weight:600;color:var(--soft)}.chips [aria-pressed=true]{background:var(--acc);color:var(--on)}
+.sheet{display:grid;gap:24px;padding:clamp(20px,3vw,36px)}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px}
+.rec{display:grid;gap:10px}.rec div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}.rec .num{white-space:nowrap;font-size:20px;flex:none}
+.crew{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.cl{display:grid;gap:8px}.cl>button{display:grid;grid-template-columns:60px minmax(0,1fr) 96px;gap:16px;align-items:center;text-align:start;padding:14px 16px;border-radius:22px;background:var(--card);min-height:92px}
+.cl [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--acc)}.cl b{font-weight:600;font-size:19px;display:block}.cl .why{font-size:16px;line-height:1.3;color:var(--soft)}.cl .why.hot{color:var(--acct);font-weight:600}
+.pane{display:grid;gap:20px;position:sticky;top:16px}.pane .list{max-height:none}
+.when{display:grid;gap:12px;align-content:start}.yes{display:flex;gap:8px;padding-top:12px}.yes span{padding:10px 18px;border-radius:20px;font-weight:600;background:var(--band)}.yes span:first-child{background:var(--acc);color:var(--on)}.when label{display:flex;gap:14px;align-items:center;min-height:52px;padding:0 16px;border-radius:16px;background:var(--band);font-weight:500}.when input[type=radio]{width:22px;height:22px;accent-color:var(--acc);margin:0;flex:none}.when input[type=date]{margin-inline-start:auto;background:var(--card);border:0;border-radius:12px;min-height:44px;padding:0 12px;font-size:16px}
+.back{display:none}.out{min-height:44px;font-weight:600;color:var(--soft)}
+input:not([type]),textarea{width:100%;min-height:56px;padding:14px 18px;border:0;border-radius:16px;background:var(--band);font-size:18px;resize:vertical}.row input{flex:1 1 220px}.when textarea{background:var(--card)}
+.gate{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:70vh;max-width:1000px;margin-inline:auto}.gate .card{background:#fff;aspect-ratio:1;padding:22px;display:grid;place-items:center}.gate .card svg{fill:#111}.say{display:grid;gap:16px;font-size:20px}
+[hidden]{display:none!important}
+@media(max-width:860px){.gate{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;align-content:center}.gate .card{max-width:300px}.two,.cols,.crew{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:minmax(0,1fr)}.list{max-height:300px}.seg{order:3;width:100%}.seg button{flex:1;padding:0 8px}.crew.open .cl{display:none}.crew:not(.open) .pane{display:none}.pane{position:static}.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--acct)}.mus>div{grid-template-columns:96px minmax(0,1fr) 84px;gap:10px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease-out}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">Tyag<b>AI</b></div>
+<div class="seg" id="seg" role="group" aria-label="Кабинет" hidden><button id="t-me" aria-pressed="true">Мой кабинет</button><button id="t-co" aria-pressed="false">Кабинет тренера</button></div><button class="out" id="out" hidden>Выйти</button></header>
+
+<main id="in" hidden><section class="band gate"><div class="card" id="i-q"></div><div class="say"><h1 id="i-h">Войдите с телефона</h1><p id="i-t">Наведите камеру iPhone на код. Откроется TyagAI, останется нажать «Войти».</p><a class="key" id="i-a" hidden style="display:grid;place-items:center;text-decoration:none">Открыть TyagAI</a><p class="soft">Пароль не нужен. Закрыть доступ можно в приложении: «Настройки» → «Кабинет на компьютере».</p></div></section></main>
+
+<main id="me" hidden>
+<section class="band"><div class="row"><h1 class="grow" id="y-h"></h1><p class="soft" id="y-n"></p></div>
+<div class="figs" id="y-f"></div><div class="card" id="y-c"></div></section>
+<section class="band alt" data-need="lift"><h2 id="l-h"></h2><div class="two"><div class="card list" id="l-l"></div><div class="card" id="l-c"></div></div><p class="soft">Точки под линией — лёгкие недели.</p></section>
+<section class="band" id="m-s"><h2>Подходы в неделю по мышцам</h2><div class="card mus" id="m-c"></div><p class="soft">Полоса — последние четыре недели, черта — четыре до них.</p></section>
+<section class="band alt"><div class="row"><h2 class="grow">План</h2><button class="key" id="p-k" disabled>Отправить в телефон</button></div><div class="days" id="p-d"></div></section>
+<section class="band" id="r-s"><div class="row"><h2 class="grow">Отчёт за месяц</h2><div class="chips" id="r-m"></div></div><div class="card sheet" id="r-c"></div></section>
+</main>
+
+<main id="co" hidden>
+<section class="band"><div class="row"><h1 class="grow" id="c-h"></h1><p class="soft" id="c-n"></p></div>
+<form class="card when" id="c-f" hidden><h3>Как вас увидят клиенты</h3><div class="row"><input id="c-i" maxlength="40" autocomplete="name" aria-label="Ваше имя" placeholder="Имя"><button class="key">Стать тренером</button></div></form>
+<div class="crew" id="c-b"><div class="cl" id="c-l"></div><div class="pane" id="c-p"></div></div></section>
+<section class="band alt" id="c-e" hidden><div class="row"><h2 class="grow" id="e-h"></h2></div><div class="days" id="e-d"></div>
+<div class="cols"><div class="when" id="e-w"><h3>Когда включить</h3><label><input type="radio" name="when" value="tap" checked>Когда клиент нажмёт «Принять»</label><label><input type="radio" name="when" value="date">С даты<input type="date" id="e-date" aria-label="Дата начала"></label></div>
+<div class="when"><h3>Что увидит клиент</h3><textarea id="e-t" maxlength="300" rows="2" aria-label="Записка клиенту" placeholder="Записка клиенту"></textarea><div class="card" id="e-s"></div><div class="row"><button class="key" id="e-k">Отправить план</button><button class="key plain" id="e-x">Отмена</button></div></div></div></section>
+<section class="band" id="c-o"><div class="cols"><div class="card when"><h3>Позвать клиента</h3><p class="num" id="c-k" style="font-size:52px;padding-block:6px"></p><p class="soft">Клиент вводит код в приложении и сам включает доступ. Выключить может в любой момент.</p></div>
+<div class="card when"><h3>Что видит тренер</h3><p>План, веса, повторы и неделю к своей цели.</p><p class="soft">Данные «Здоровья», замеры, фото и самочувствие остаются у клиента.</p></div></div></section>
+</main>
+<div class="tip" id="tip" hidden></div>
+<script src="qr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
